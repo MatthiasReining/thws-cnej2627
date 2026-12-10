@@ -33,6 +33,13 @@
             <version>${jakartaee-api.version}</version>
             <scope>provided</scope>
         </dependency>
+
+        <dependency>
+           <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.9.1</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -48,6 +55,7 @@
                 <artifactId>maven-war-plugin</artifactId>
                 <version>${war-plugin.version}</version>
             </plugin>
+
 
             <!-- Execute 'mvn clean package wildfly:dev' to run the application. -->
             <plugin>
