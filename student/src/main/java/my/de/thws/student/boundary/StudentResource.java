@@ -85,7 +85,7 @@ public class StudentResource {
     @GET
     @Path("/{id}")
     public Response getStudentFlexible(@PathParam("id") Long id,
-            @QueryParam("format") @DefaultValue("json") String format, @HeaderParam("Accept") String acceptHeader) {
+            @QueryParam("format") @DefaultValue("json") String format, @HeaderParam("Accept") @DefaultValue("*/*") String acceptHeader) {
 
         // json
         if ("csv".equalsIgnoreCase(format) || acceptHeader.contains("text/csv")) {
