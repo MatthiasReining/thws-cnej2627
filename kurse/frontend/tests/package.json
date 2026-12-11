@@ -1,0 +1,17 @@
+{
+  "name": "kurse-frontend-tests",
+  "version": "1.0.0",
+  "description": "Playwright system tests for kurse/frontend",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^20.14.2"
+  }
+}
