@@ -1,11 +1,20 @@
 package my.de.thws.student.entity;
 
+import io.smallrye.common.constraint.NotNull;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
+
 public class Student {
 
     private Long id;
+    @Size(min = 2, max = 50)
     private String firstName;
     private String lastName;
+    @Email
     private String email;
+
+    @NotNull
+    @Size(min = 7, max = 7)
     private String matriculationNumber;
     private Boolean active;
 

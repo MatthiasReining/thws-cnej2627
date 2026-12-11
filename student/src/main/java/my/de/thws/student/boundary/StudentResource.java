@@ -6,6 +6,7 @@ import java.util.Random;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.validation.Valid;
 import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.HeaderParam;
@@ -31,7 +32,7 @@ public class StudentResource {
     @PostConstruct
     void init() {
         System.out.println("im StudentResource#postConstruct");
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < 2; i++) {
             students.add(studentGenerator());
         }
     }
@@ -51,7 +52,7 @@ public class StudentResource {
     }
 
     @POST
-    public void addStudent(Student student) {
+    public void addStudent(@Valid Student student) {
         System.out.println(student);
 
         student.setId(new Random().nextLong());
@@ -85,7 +86,8 @@ public class StudentResource {
     @GET
     @Path("/{id}")
     public Response getStudentFlexible(@PathParam("id") Long id,
-            @QueryParam("format") @DefaultValue("json") String format, @HeaderParam("Accept") @DefaultValue("*/*") String acceptHeader) {
+            @QueryParam("format") @DefaultValue("json") String format,
+            @HeaderParam("Accept") @DefaultValue("*/*") String acceptHeader) {
 
         // json
         if ("csv".equalsIgnoreCase(format) || acceptHeader.contains("text/csv")) {
