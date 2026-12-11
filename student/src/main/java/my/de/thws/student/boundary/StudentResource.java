@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Random;
 
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.GET;
@@ -17,11 +17,15 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import my.de.thws.student.controller.StupidBizLogic;
 import my.de.thws.student.entity.Student;
 import tools.jackson.databind.ObjectMapper;
 
 @Path("/students")
 public class StudentResource {
+
+    @Inject
+    StupidBizLogic bizLogic;
 
     public StudentResource() {
         System.out.println("im StudentResource constructor");
@@ -49,6 +53,14 @@ public class StudentResource {
         // meta
 
         return students;
+    }
+
+    @GET
+    @Path("/stupid2")
+    public String stupidMethod() {
+
+        bizLogic.doStupidStuffSafety();
+        return "alles super";
     }
 
     @POST
